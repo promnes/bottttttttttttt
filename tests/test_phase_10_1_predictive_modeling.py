@@ -1,12 +1,18 @@
 import pytest
 from decimal import Decimal
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
+from sqlalchemy.orm import declarative_base
 
-from models import Base
 from services.predictive_modeling_service import (
     PredictiveModelingService,
     PlayerValueTier,
 )
+
+# Import Base from models for type hints only
+try:
+    from models import Base
+except ImportError:
+    Base = declarative_base()
 
 
 @pytest.fixture(scope="module")

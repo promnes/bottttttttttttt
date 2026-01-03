@@ -14,10 +14,11 @@ from sqlalchemy import (
     UniqueConstraint, Index, BigInteger, JSON, Numeric, LargeBinary, CheckConstraint, func
 )
 from sqlalchemy.ext.asyncio import AsyncAttrs
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import relationship, Mapped, mapped_column
+from sqlalchemy.orm import relationship, Mapped, mapped_column, DeclarativeBase
 
-Base = declarative_base(cls=AsyncAttrs)
+class Base(AsyncAttrs, DeclarativeBase):
+    """Base class for all ORM models with async support"""
+    pass
 
 class OutboxType(PyEnum):
     """Types of outbox messages"""
